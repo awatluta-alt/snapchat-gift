@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapchat+ Gift</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#fffc00;color:#111;
+  font-family:Arial,sans-serif;text-align:center;
+  min-height:100vh;display:flex;
+  align-items:center;justify-content:center;padding:20px
+}
+.card{background:white;border-radius:25px;padding:30px 20px;
+max-width:420px;width:100%;box-shadow:0 8px 25px #0002}
+.logo{font-size:55px}
+h1{font-size:28px}
+p{font-size:19px;line-height:1.8}
+button{background:#111;color:white;border:0;border-radius:15px;
+padding:16px 25px;font-size:19px;font-weight:bold;width:100%;
+margin-top:15px;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">👻</div>
+
+  <section id="first">
+    <h1>🎉 پیرۆزە!</h1>
+    <p>تۆ خاوەنی خەڵاتێکی تایبەت بوویت!</p>
+    <h2>Snapchat+ بۆ ماوەی یەک ساڵ بەخۆڕایی 💛</h2>
+    <button onclick="claim()">CLAIM YOUR GIFT 🎁</button>
+  </section>
+
+  <section id="second" class="hidden">
+    <h1>😂 پێش وەرگرتنی خەڵاتەکەت!</h1>
+    <p>پێویستە ئەم سوێندە بخۆیت:</p>
+    <p>سوێند دەخۆم ئەگەر خەڵاتەکەم وەرگرت، هەرگیز ئەم نهێنییە بڵاونەکەمەوە 🤣</p>
+    <button onclick="reveal()">سوێند دەخۆم 😂</button>
+  </section>
+
+  <section id="third" class="hidden">
+    <h1>🤣🤣 گێڕامیتەوە!</h1>
+    <p>هیچ Snapchat+ ـێک نییە!</p>
+    <h2>تەنها گاڵتەم پێکردیت 😂❤️</h2>
+    <p>خۆت بە ئاسانی خەڵات بوویت!</p>
+    <p>🎁❤️👻</p>
+  </section>
+</div>
+
+<audio id="myVoice" src="voice.mp3"></audio>
+
+<script>
+function claim(){
+ document.getElementById('first').classList.add('hidden');
+ document.getElementById('second').classList.remove('hidden');
+}
+function reveal(){
+ document.getElementById('second').classList.add('hidden');
+ document.getElementById('third').classList.remove('hidden');
+ document.getElementById('myVoice').play().catch(()=>{});
+}
+</script>
+</body>
+</html>
